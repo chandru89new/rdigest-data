@@ -1,0 +1,127 @@
+<html>
+
+<head>
+    <title>Digest</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-weight: 400;
+            font-family:
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Oxygen,
+                Ubuntu,
+                Cantarell,
+                "Open Sans",
+                "Helvetica Neue",
+                sans-serif;
+            font-size: 16px;
+        }
+
+        body {
+            font-size: 1rem;
+            padding: 1rem;
+        }
+
+        p {
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            margin-bottom: 2rem;
+            font-weight: bold;
+        }
+
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            margin-top: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+
+
+        pre#app {
+            display: none;
+        }
+
+        #links { display: flex; gap: 0.5rem; align-content: center; margin-bottom: 1rem; }
+
+        hr { height: 1px; background: #ccc; margin: 1rem 0; border: 0 !important; }
+
+        #render p { margin-top: 0.75rem; }
+
+    </style>
+</head>
+
+<body>
+    <div id="links">
+        <a href="./upcoming.html">Upcoming</a>
+        <a href="./">Latest</a>
+        <a href="./previous.html">Previous</a>
+    </div>
+    <pre id="app"># Digest for date: 2026-12-19
+
+## Bear Blog Trending Posts
+[Digital Pen pals](https://elliesunsettledmind.bearblog.dev/digital-pen-pals/)
+
+## Bubbles Briefing
+[Bubbles Briefing — Saturday, December 19, 2026](https://bubbles.town/briefing/2026-12-19)
+
+## Hacker News
+[Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook](https://weirdware.io/aurora/cyberpunk-performance.html)
+[Ask HN: How can one help improve open models?](https://news.ycombinator.com/item?id=50960937)
+[Muse Video 2](https://dev.meta.ai/models/muse-video)
+
+## Haskell Community - Latest topics
+[Killing -dynamic-too in GHC and compiling with -fPIC by default](https://discourse.haskell.org/t/killing-dynamic-too-in-ghc-and-compiling-with-fpic-by-default/15356)
+[Could System DE make Dependent Haskell suitable for full theorem proving?](https://discourse.haskell.org/t/could-system-de-make-dependent-haskell-suitable-for-full-theorem-proving/15355)
+[[ANN] weighted-lru-cache-0.1.0.0: Pure LRU cache limited by total entry weight](https://discourse.haskell.org/t/ann-weighted-lru-cache-0-1-0-0-pure-lru-cache-limited-by-total-entry-weight/15354)
+
+## LessWrong
+[Evil Attractor States in LLMs](https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms)
+[Letters on growing up](https://www.lesswrong.com/posts/KbdCDzhcCPQKgCF8R/letters-on-growing-up)
+
+## Trevor Noah
+[You Don’t Actually Own Your Digital Games!](https://www.youtube.com/shorts/GMR7Ki7tY4M)
+
+## YourStory RSS Feed
+[Cow Group seeks Rs 3,000 Cr govt equity infusion to revive SpiceJet](https://yourstory.com/2026/12/cow-group-govt-equity-infusion-spicejet)
+[Truecaller to acquire Bengaluru AI startup TaskGenie; Blume Ventures closes Fund V at Rs 2,400 Cr](https://yourstory.com/2026/12/truecaller-to-acquire-taskgenie-blume-ventures-closes-fund-v-at-rs-2400-cr)
+[Govt to call Meta over WhatsApp cutting off rival AI agents amid Muse launch: Vaishnaw](https://yourstory.com/2026/12/govt-to-call-meta-over-whatsapp-cutting-off-rival-ai-agents-amid-muse-launch-vaishnaw)
+[Why deep work is becoming more important in the age of AI](https://yourstory.com/2026/12/deepwork-times-ai)
+[WhatsApp rolls out SIM binding in India, warns users about service deactivation](https://yourstory.com/2026/12/whatsapp-rolls-out-sim-binding-in-india-warns-users-about-service-deactivation)
+
+## freefincal
+[Which Mutual Fund Will Work All the Time?](https://freefincal.com/which-mutual-fund-will-work-all-the-time/)
+
+## lobste.rs
+[Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research)
+[OpenWrt: Changes to the Security Support Policy](https://forum.openwrt.org/t/openwrt-changes-to-the-security-support-policy/256452)
+[What Was AlphaFold?](https://blog.cappnc.org/blog/alphafold-part-two/)
+[byhand.website](https://byhand.website/)
+
+## newslaundry
+[All 24 Zookeeper Posts Vacant: The Real State of Delhi Zoo](https://www.youtube.com/watch?v=u7rgcdtEwCc)
+</pre>
+    <div id="render"></div>
+    <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+    <script>
+        let pre = document.getElementById('app')
+        let render = document.getElementById('render')
+        let md = pre.innerText?.split("\n").filter(t => t !== "\n").map(t => t.trim()).join("\n\n");
+        render.innerHTML = marked.parse(md);
+        let links = Array.from(document.querySelectorAll('#render a'));
+        document.querySelector('h1').innerText = document.querySelector('h1').innerText + ' — ' + links.length + ' links.'
+    </script>
+</body>
+
+</html>
